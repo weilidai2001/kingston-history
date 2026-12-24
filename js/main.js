@@ -37,7 +37,7 @@ function seam(X) { // where two lengths of cloth are joined
 }
 function render(pos) {
   const a = clamp(Math.floor(pos), 0, N - 1), f = pos - a; drawScene(a, -f * vw); if (f > .001 && a + 1 < N) { drawScene(a + 1, (1 - f) * vw); seam((1 - f) * vw); }
-  cloth.draw(buf, still ? 3 : drawnStep % 97, dpr, pos * vw);
+  cloth.draw(buf, dpr, pos * vw);
 }
 
 // ---- the rolling year ---------------------------------------------------------------------------

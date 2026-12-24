@@ -1,5 +1,5 @@
 // Cut-out animation engine. Everything is posed "on twos": 12.5 drawings a second, as in the film that inspired it.
-// A 2D canvas draws the puppets; a WebGL pass then re-weaves the whole picture into linen, with a new weave each step.
+// A 2D canvas draws the puppets; a WebGL pass then weaves the whole picture into linen. The weave is fixed: only the puppets move.
 import { ART, STRIP } from './art.js';
 import { glyph, glyphLines, measure, GAP } from './letters.js';
 
@@ -181,10 +181,10 @@ export class Pen {
 }
 
 // ---- WebGL cloth pass ----------------------------------------------------------------------------
-const FS = `precision highp float;uniform sampler2D u;uniform vec2 res;uniform float seed,dpr,off;varying vec2 v;
+const FS = `precision highp float;uniform sampler2D u;uniform vec2 res;uniform float dpr,off;varying vec2 v;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){vec2 px=v*res/dpr;px.x+=off;float s=seed*37.;
+void main(){vec2 px=v*res/dpr;px.x+=off;float s=111.;
 vec2 d=vec2(n(px*.14+s),n(px*.14+s*1.7+40.))-.5;d+=.55*(vec2(n(px*.42+s*2.),n(px*.42-s+90.))-.5);
 vec3 c=texture2D(u,v+d*1.5*dpr/res*vec2(1.,-1.)).rgb;
 float jx=n(vec2(px.x*.35,px.y*.025)+s)*3.,jy=n(vec2(px.x*.025,px.y*.35)-s)*3.;
@@ -201,12 +201,12 @@ export class Cloth {
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    this.U = k => gl.getUniformLocation(p, k); this.u = { res: this.U('res'), seed: this.U('seed'), dpr: this.U('dpr'), off: this.U('off') };
+    this.U = k => gl.getUniformLocation(p, k); this.u = { res: this.U('res'), dpr: this.U('dpr'), off: this.U('off') };
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; }); cv.addEventListener('webglcontextrestored', () => location.reload());
   }
-  draw(src, seed, dpr, off = 0) {
+  draw(src, dpr, off = 0) {
     const { gl, cv } = this; if (this.lost) return; if (cv.width !== src.width || cv.height !== src.height) { cv.width = src.width; cv.height = src.height; }
     if (!gl) { (this.c2 ||= cv.getContext('2d')).drawImage(src, 0, 0); return; }
-    gl.viewport(0, 0, cv.width, cv.height); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.uniform2f(this.u.res, cv.width, cv.height); gl.uniform1f(this.u.seed, seed); gl.uniform1f(this.u.dpr, dpr); gl.uniform1f(this.u.off, off % 4096); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.viewport(0, 0, cv.width, cv.height); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.uniform2f(this.u.res, cv.width, cv.height); gl.uniform1f(this.u.dpr, dpr); gl.uniform1f(this.u.off, off % 4096); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }
