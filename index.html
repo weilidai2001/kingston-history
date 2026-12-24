@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingston upon Thames, told in thread</title>
+  <meta name="description" content="A thousand years of Kingston upon Thames as one long animated embroidery: Saxon coronations, salmon, storms, coaches and sheep.">
+  <meta name="theme-color" content="#16222c">
+  <meta property="og:title" content="Kingston upon Thames, told in thread">
+  <meta property="og:description" content="A thousand years of Kingston as one long animated embroidery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://weilidai2001.github.io/kingston-history/assets/og.jpg">
+  <meta property="og:url" content="https://weilidai2001.github.io/kingston-history/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/engine.js">
+  <link rel="modulepreload" href="js/scenes.js">
+  <noscript><style>#wait, #thread, #year, .go { display: none; }</style></noscript>
+</head>
+<body>
+  <canvas id="cloth" role="img" aria-label="Embroidered animation of the scene described in the caption"></canvas>
+  <p id="wait">Unrolling the cloth…</p>
+
+  <main id="roll" tabindex="0" aria-label="History of Kingston, a sideways-scrolling embroidery">
+    <section id="start" data-year="" data-nav="Start" class="card">
+      <div class="label">
+        <h1>Kingston upon Thames, told in thread</h1>
+        <p>A history panel on the Ancient Market Place, cut out figure by figure and set moving. <span class="wide">Pull the cloth sideways, use the arrow keys, or press play and watch.</span><span class="slim">Swipe to pull the cloth.</span></p>
+        <p class="go"><button type="button" class="playall">Play the whole story</button></p>
+      </div>
+    </section>
+    <section id="crowned" data-year="925" data-nav="Saxon kings">
+      <div class="label">
+        <h2><span class="sr">925: </span>Crowned in Kingston</h2>
+        <p>At least two Saxon kings were crowned here in the 10th century, and possibly as many as seven. Athelstan, in 925, is the best known.</p>
+      </div>
+    </section>
+    <section id="salmon" data-year="1086" data-nav="Three fisheries">
+      <div class="label">
+        <h2><span class="sr">1086: </span>Three salmon</h2>
+        <p>Domesday Book recorded three Thames fisheries at Kingston in 1086. They are still swimming, as the three salmon on the town’s coat of arms.</p>
+      </div>
+    </section>
+    <section id="fair" data-year="1256" data-nav="The November fair">
+      <div class="label">
+        <h2><span class="sr">1256: </span>An eight-day fair</h2>
+        <p>In 1256 a royal charter granted an eight-day fair every November, the first of three annual fairs to fill the Market Place.</p>
+      </div>
+    </section>
+    <section id="part-two" data-year="" data-nav="Mirth and mishap" class="card">
+      <div class="label">
+        <h2>Mirth and mishap</h2>
+        <p>May Games, a market monopoly, a great storm, a pillory, and a sexton who refused to stay buried.</p>
+      </div>
+    </section>
+    <section id="may" data-year="1500s" data-nav="May Games">
+      <div class="label">
+        <h2><span class="sr">1500s: </span>A merry May</h2>
+        <p>In the 1500s the May Games brought dancers, a hobby horse and a piper to town. They drew the crowds, and raised money for the church.</p>
+      </div>
+    </section>
+    <section id="cattle" data-year="1603" data-nav="The seven-mile rule">
+      <div class="label">
+        <h2><span class="sr">1603: </span>No rival within seven miles</h2>
+        <p>A charter of 1603 confirmed the weekly cattle market. Another, in 1628, let Kingston ban any other market within seven miles.</p>
+      </div>
+    </section>
+    <section id="guilds" data-year="1600s" data-nav="Four guilds">
+      <div class="label">
+        <h2><span class="sr">1600s: </span>Bound to a trade</h2>
+        <p>For centuries, the usual first step into a trade was an apprenticeship with one of Kingston’s four guilds.</p>
+      </div>
+    </section>
+    <section id="storm" data-year="1703" data-nav="The great storm">
+      <div class="label">
+        <h2><span class="sr">1703: </span>The storm takes the spire</h2>
+        <p>The Normans built All Saints’ in the 12th century, on the site of a Saxon church. After storm damage in 1703 its tower was rebuilt in brick, without the spire.</p>
+      </div>
+    </section>
+    <section id="pillory" data-year="1706" data-nav="Queen Anne and the pillory">
+      <div class="label">
+        <h2><span class="sr">1706: </span>Queen Anne looks down</h2>
+        <p>The Tudor Town Hall was rebuilt in 1706 and given a gilded statue of Queen Anne. She had a fine view of offenders in the pillory and stocks.</p>
+      </div>
+    </section>
+    <section id="esther" data-year="1730" data-nav="Esther Hammerton">
+      <div class="label">
+        <h2><span class="sr">1730: </span>Esther Hammerton, sexton</h2>
+        <p>The Saxon chapel of St Mary stood beside All Saints’ until it collapsed in 1730. Esther Hammerton, the sexton, was caught in the fall and survived.</p>
+      </div>
+    </section>
+    <section id="part-three" data-year="" data-nav="Coaches and crowds" class="card">
+      <div class="label">
+        <h2>Coaches and crowds</h2>
+        <p>Coal, cannon, fifty coaches a day, a new Town Hall, and one very rowdy football match.</p>
+      </div>
+    </section>
+    <section id="picton" data-year="1761" data-nav="Cesar Picton">
+      <div class="label">
+        <h2><span class="sr">1761: </span>Cesar Picton</h2>
+        <p>Brought from Senegal in 1761, aged six, Cesar Picton grew up to become a wealthy coal merchant and one of Kingston’s best-known figures.</p>
+      </div>
+    </section>
+    <section id="invasion" data-year="1803" data-nav="Against Napoleon">
+      <div class="label">
+        <h2><span class="sr">1803: </span>Ready for Napoleon</h2>
+        <p>When invasion threatened from across the Channel, Kingston raised troops to face Napoleon.</p>
+      </div>
+    </section>
+    <section id="coaches" data-year="1800s" data-nav="Fifty coaches a day">
+      <div class="label">
+        <h2><span class="sr">1800s: </span>Fifty coaches a day</h2>
+        <p>In the early 1800s two Royal Mail coaches and more than fifty stagecoaches a day changed horses here, the first stop on the road from London to Portsmouth.</p>
+      </div>
+    </section>
+    <section id="town-hall" data-year="1840" data-nav="A new Town Hall">
+      <div class="label">
+        <h2><span class="sr">1840: </span>A new Town Hall</h2>
+        <p>Rebuilt in 1840, the Town Hall housed the Council until 1935. Outside, a memorial honours Henry Shrubsole, mayor and philanthropist, and rival horse-buses fought for passengers.</p>
+      </div>
+    </section>
+    <section id="football" data-year="1867" data-nav="Football banned">
+      <div class="label">
+        <h2><span class="sr">1867: </span>Too riotous</h2>
+        <p>Kingston’s traditional Shrove Tuesday football game was banned in 1867 for being too riotous.</p>
+      </div>
+    </section>
+    <section id="home" data-year="1900" data-nav="Home from the war">
+      <div class="label">
+        <h2><span class="sr">1900: </span>Hats off</h2>
+        <p>In 1900, after the Relief of Mafeking, crowds cheered Kingston’s Volunteer Battalion of the East Surrey Regiment home from the Anglo-Boer War.</p>
+      </div>
+    </section>
+    <section id="part-four" data-year="" data-nav="Market town, modern town" class="card">
+      <div class="label">
+        <h2>Market town, modern town</h2>
+        <p>The hemlines go up, the sheep move out, and the stalls stay exactly where they were.</p>
+      </div>
+    </section>
+    <section id="fashions" data-year="1900s" data-nav="A century of fashion">
+      <div class="label">
+        <h2><span class="sr">1900s: </span>Peacetime fashions, wartime uniforms</h2>
+        <p>The 20th century changed how the Market Place dressed: big hats, khaki, cloche hats, warden’s blues, short skirts.</p>
+      </div>
+    </section>
+    <section id="sheep" data-year="1925" data-nav="The last sheep">
+      <div class="label">
+        <h2><span class="sr">1925: </span>The sheep move out</h2>
+        <p>Sheep were traded in the Market Place until 1925, when the cattle market moved to the Fairfield.</p>
+      </div>
+    </section>
+    <section id="jubilee" data-year="2002" data-nav="Golden Jubilee">
+      <div class="label">
+        <h2><span class="sr">2002: </span>A theatre and a jubilee</h2>
+        <p>Kingston’s theatre was taking shape in 2002, Golden Jubilee year, when Queen Elizabeth II came to town for the third time in her reign.</p>
+      </div>
+    </section>
+    <section id="today" data-year="now" data-nav="Market Place today">
+      <div class="label">
+        <h2><span class="sr">Today: </span>Still open for business</h2>
+        <p>Buying and selling, sitting and strolling: the Market Place, laid out around 1170, keeps its medieval shape and its 800-year-old habit.</p>
+      </div>
+    </section>
+    <section id="end" data-year="" data-nav="About this cloth">
+      <div class="label about">
+        <h2>About this cloth</h2>
+        <p>Every figure here was cut from photographs of the <em>Ancient Market Place</em> history panel in Kingston upon Thames, installed in 2002 for the Golden Jubilee. The panel credits John Richards as artist and Burnham Signs for production. The stories follow its captions.</p>
+        <p>The movement borrows from the British Museum’s film <a href="https://www.youtube.com/watch?v=NPYXkP1Fb1I">How is the Bayeux Tapestry still here after 1000 years?</a>: cut-out puppets, twelve and a half drawings a second, and linen that never sits still.</p>
+        <p>To see the real places, start at the Market Place, then visit All Saints’ Church, the Coronation Stone and Kingston Museum.</p>
+        <p><a class="again" href="#start">Roll it back to the beginning</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="year" class="off" aria-hidden="true"></div>
+
+  <nav id="thread" aria-label="Timeline">
+    <button type="button" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20"/></svg></button>
+    <button type="button" id="play" aria-label="Play the story" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 4 L19 12 L8 20 Z"/><path class="i-pause" d="M8 5 L8 19 M16 5 L16 19"/></svg></button>
+    <button type="button" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    <ol id="knots"></ol>
+    <button type="button" id="still" aria-pressed="false">Stop moving</button>
+  </nav>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

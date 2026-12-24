@@ -1,0 +1,80 @@
+:root {
+  --navy: #16222c; --linen: #ded5c1; --cream: #ece3cf; --ink: #26333a; --terra: #a8492f; --gold: #cf9a35;
+  --bar: 60px; --deck: 208px; --pad: clamp(16px, 2.6vw, 40px); --yearw: 226px;
+  --serif: Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--navy); color: var(--ink); font: 18px/1.42 var(--serif); overscroll-behavior: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#cloth { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#wait { position: fixed; inset: 40% 0 auto; text-align: center; color: var(--cream); font-size: 22px; transition: opacity .3s; pointer-events: none; }
+.ready #wait { opacity: 0; }
+
+/* the cloth itself: a native sideways scroller laid over the canvas */
+#roll { position: fixed; inset: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: none; touch-action: pan-x; }
+#roll::-webkit-scrollbar { display: none; }
+#roll.pull { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+#roll section { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* captions and the year are linen patches sewn over the lower edge */
+.label, #year { background: var(--linen) url(../assets/linen.webp) 0 0 / 200px; box-shadow: 0 5px 0 rgb(0 0 0 / .28), 0 0 0 1px rgb(90 72 40 / .35); outline: 2px dashed #a08a62; outline-offset: -8px; }
+.label { position: absolute; bottom: calc(var(--bar) + 18px); left: calc(var(--pad) + var(--yearw) + 14px); width: min(800px, 100% - var(--pad) * 2 - var(--yearw) - 14px); min-height: 118px; padding: 19px 28px 18px; cursor: auto; }
+.card .label, #start .label { left: 50%; translate: -50% 0; }
+.label h1, .label h2 { font-size: 25px; line-height: 1.15; font-weight: 700; color: #7c2f22; margin-bottom: 5px; text-wrap: balance; }
+.label p { text-wrap: pretty; }
+.label p + p { margin-top: .7em; }
+.label a { color: #7c2f22; text-underline-offset: 3px; }
+#start .label { display: grid; grid-template-columns: 1fr auto; column-gap: 26px; align-items: center; width: min(860px, 100% - var(--pad) * 2); }
+#start .label h1, #start .label p { grid-column: 1; } #start .label .go { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.playall { font: 700 18px/1.2 var(--serif); color: var(--cream); background: #7c2f22; border: 0; padding: 16px 20px; outline: 2px dashed #d9a184; outline-offset: -6px; cursor: pointer; }
+.playall:hover { background: #96402f; }
+.slim { display: none; }
+.about { touch-action: pan-x pan-y; left: 50%; translate: -50% 0; bottom: auto; top: 50%; margin-top: calc(var(--bar) / -2); transform: translateY(-50%); width: min(680px, 100% - var(--pad) * 2); max-height: calc(100svh - var(--bar) - 40px); overflow: auto; padding: 30px 36px; }
+
+/* rolling year */
+#year { position: fixed; left: var(--pad); bottom: calc(var(--bar) + 18px); width: var(--yearw); height: 118px; display: flex; justify-content: center; align-items: center; gap: 3px; transition: transform .56s steps(7); pointer-events: none; }
+#year.off { transform: translateY(calc(var(--deck) + 120px)) rotate(-6deg); }
+#year .slot { height: 74px; width: 39px; overflow: hidden; transition: width .4s steps(5); }
+#year .slot.nil { width: 0; }
+#year .slot.small { width: 26px; } #year .slot.small.nil { width: 0; }
+#year .reel { transition: transform .8s steps(10); will-change: transform; }
+#year svg { display: block; width: 39px; height: 74px; fill: none; stroke: #7c2f22; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1.7 .75; }
+#year .small svg { width: 26px; stroke: var(--ink); }
+
+/* the timeline is a thread in the bottom border */
+#thread { position: fixed; inset: auto 0 0; height: var(--bar); display: flex; align-items: center; gap: 6px; padding: 0 var(--pad); background: #121c25 url(../assets/linen.webp) 0 0 / 200px; background-blend-mode: multiply; color: var(--cream); }
+#thread::before { content: ''; position: absolute; inset: 5px 0 auto; border-top: 2px dashed #5f4f31; }
+#thread button { flex: none; min-width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; font: 15px/1 var(--serif); padding: 0 4px; position: relative; }
+#thread button:hover { color: #f3c874; }
+#thread button:disabled { opacity: .35; cursor: default; color: inherit; }
+#thread svg { width: 24px; height: 24px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#play .i-pause, #play[aria-pressed=true] .i-play { display: none; } #play[aria-pressed=true] .i-pause { display: inline; }
+#still { white-space: nowrap; padding: 0 6px !important; min-width: 96px !important; text-align: right; }
+#knots { list-style: none; padding: 0; flex: 1; height: 100%; display: flex; position: relative; margin: 0 16px; }
+#knots::before { content: ''; position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: repeating-linear-gradient(90deg, #cf9a35 0 11px, #0000 11px 16px); opacity: .55; }
+#knots li { flex: 1; min-width: 0; }
+#knots a { display: block; height: 100%; padding-top: 34px; text-align: center; color: #c9bfa6; font-size: 14px; line-height: 1; text-decoration: none; position: relative; font-variant-numeric: lining-nums; }
+#knots a::before { content: ''; position: absolute; left: 50%; top: 24.5px; width: 9px; height: 9px; translate: -50% -50%; rotate: 45deg; background: var(--cream); box-shadow: 0 2px 0 #0008; }
+#knots .part a::before { width: 4px; height: 22px; rotate: 24deg; background: var(--terra); }
+#knots a:hover, #knots a[aria-current] { color: #fff; }
+#knots a:hover::after, #knots a:focus-visible::after { content: attr(data-nav); position: absolute; left: 50%; bottom: 58px; translate: -50% 0; background: var(--linen); color: var(--ink); padding: 7px 11px; font-size: 16px; white-space: nowrap; box-shadow: 0 3px 0 #0006; pointer-events: none; z-index: 3; }
+#knots li:first-child a::after { translate: -20% 0 !important; } #knots li:last-child a::after { translate: -80% 0 !important; }
+#swim { position: absolute; top: 24px; width: 62px; margin: -14px 0 0 -31px; pointer-events: none; z-index: 2; transition: left .64s steps(8); filter: drop-shadow(0 2px 0 #0007); }
+:focus-visible { outline: 3px solid #f3c874; outline-offset: 2px; }
+#roll:focus-visible { outline: none; }
+
+@media (max-width: 1180px) { #knots a { font-size: 0; } #knots::before, #swim { top: 28px; } #knots a::before { top: 29.5px; } }
+@media (max-width: 760px) {
+  :root { --deck: 300px; --yearw: 148px; --pad: 14px; }
+  .label, .card .label, #start .label { left: var(--pad); translate: none; width: calc(100% - var(--pad) * 2); height: calc(var(--deck) - var(--bar) - 32px); min-height: 0; bottom: calc(var(--bar) + 12px); padding: 24px 22px 14px; font-size: 16.5px; line-height: 1.38; overflow: auto; }
+  .label h1, .label h2 { font-size: 22px; }
+  #start .label { display: block; padding: 18px 22px 10px; } #start .go { margin-top: 10px !important; } .playall { font-size: 17px; padding: 11px 18px; } .wide { display: none; } .slim { display: inline; }
+  .label.about { height: auto; max-height: calc(100svh - var(--bar) - 28px); bottom: auto; padding: 26px 24px; }
+  #year { height: 62px; bottom: calc(var(--deck) - 34px); left: calc(var(--pad) + 8px); outline-offset: -6px; }
+  #year .slot { width: 25px; height: 42px; } #year svg { width: 25px; height: 42px; } #year .slot.small, #year .small svg { width: 17px; }
+  section[data-year]:not([data-year='']) .label { padding-top: 38px; }
+  #knots { pointer-events: none; margin: 0 8px; } #knots li:not(.part) a::before { display: none; } #knots .part a::before { width: 3px; height: 16px; } #swim { width: 46px; margin: -10px 0 0 -23px; }
+  #still { min-width: 60px !important; white-space: normal; font-size: 14px !important; }
+}
+@media (max-height: 560px) and (min-width: 761px) { :root { --deck: 132px; --bar: 48px; --yearw: 160px; } .label { min-height: 74px; padding: 12px 20px; font-size: 15px; bottom: calc(var(--bar) + 6px); } .label h1, .label h2 { font-size: 18px; margin-bottom: 2px; } #year { height: 74px; bottom: calc(var(--bar) + 6px); } #year .slot { width: 25px; height: 42px; } #year svg { width: 25px; height: 42px; } #year .slot.small, #year .small svg { width: 17px; } #knots::before, #swim { top: 23px; } #knots a::before { top: 24.5px; } }
+@media (prefers-reduced-motion: reduce) { #year, #year .slot, #year .reel, #swim { transition: none; } }
