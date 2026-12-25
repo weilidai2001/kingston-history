@@ -27,9 +27,10 @@ const imgs = new Map(), tints = new Map();
 export function load(names) {
   return Promise.all(names.map(n => {
     if (!imgs.has(n)) {
-      const im = new Image(); im.decoding = 'async'; im.src = new URL(`../assets/art/${n}.webp`, import.meta.url).href;
-      const rec = { im, ok: false }; imgs.set(n, rec);
-      rec.p = im.decode().then(() => { rec.ok = true; }).catch(() => { imgs.delete(n); });
+      const im = new Image(), src = new URL(`../assets/art/${n}.webp`, import.meta.url).href, rec = { im, ok: false }; imgs.set(n, rec); im.decoding = 'async';
+      // a dropped request would leave a figure out of its scene, so ask twice more before giving up
+      const ask = left => { im.src = src; return im.decode().then(() => { rec.ok = true; }).catch(() => left ? new Promise(r => setTimeout(r, 500 * (3 - left))).then(() => ask(left - 1)) : imgs.delete(n)); };
+      rec.p = ask(2);
     }
     return imgs.get(n).p;
   }));
@@ -168,7 +169,7 @@ export class Pen {
   }
   /** Border band of slanting bars and Kingston beasts, prerendered once per size. */
   frieze(y, h, ph = 0, flip = 0) {
-    const key = `f${h}${this.px.toFixed(2)}`, M = ['salmon', 'dogB', 'crown', 'sh1', 'cowA_h', 'dogA', 'sh6', 'cat']; let f = this.fr?.[key];
+    const key = `f${h}${this.px.toFixed(2)}`, M = ['salmon', 'dogB', 'crown', 'sh1', 'cowA', 'dogA', 'sh6', 'cat']; let f = this.fr?.[key];
     if (!f) { if (M.some(n => !get(n))) return; const W = M.length * 170, cv = document.createElement('canvas'); cv.width = W * this.px; cv.height = h * this.px; const o = this.x; this.x = cv.getContext('2d'); this.x.scale(this.px, this.px); const cs = [C.terra, C.ink, C.gold, '#6d7a45', C.blue];
       M.forEach((n, i) => { const x = i * 170, s = i % 2 ? 1 : -1, q = 26 * s; this.laid([[x + 8 - q, 6], [x + 24 - q, 6], [x + 24 + q, h - 6], [x + 8 + q, h - 6]].map(([a, b]) => [a + 26, b]), cs[i % 5], { a: s * 60, gap: 5 }); const m = ART[n], K = Math.min((h - 26) / (m[3] * m[4]), 96 / (m[2] * m[4])); this.spr(n, x + 112, h / 2, { K, ay: .5, flip: i % 3 === 1 }); }); this.x = o; f = { cv, W }; (this.fr ||= {})[key] = f; }
     const x = this.x; x.save(); if (flip) { x.translate(0, 2 * y + h); x.scale(1, -1); } for (let X = Math.floor((this.vL + ph) / f.W) * f.W - ph; X < this.vR; X += f.W) x.drawImage(f.cv, X, y, f.W, h); x.restore();

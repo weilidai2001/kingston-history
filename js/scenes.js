@@ -2,7 +2,7 @@ import { C, STEP, clamp, seg, lerp, out3, inout, back, wave, hop, rnd, deg } fro
 
 const L1 = '#d98a63', L2 = C.cream; // lettering on dark cloth
 const D1 = C.terra, D2 = C.ink;     // lettering on pale cloth
-const FR = ['salmon', 'dogB', 'crown', 'sh1', 'cowA_h', 'dogA', 'sh6', 'cat'];
+const FR = ['salmon', 'dogB', 'crown', 'sh1', 'cowA', 'dogA', 'sh6', 'cat'];
 const up = (t, t0, h = 760, d = .6) => t <= t0 ? 9999 : (1 - back(seg(t, t0, t0 + d))) * h; // puppet pops up from below the cloth
 
 // Title card: friezes above and below, a running-stitch frame, and a figure leaning in from each side.
@@ -120,7 +120,7 @@ export const SCENES = [
   },
   {
     id: 'part-two', year: '', nav: 'Mirth and mishap', dur: 5, card: 1, ground: C.linen, use: ['may1', 'esther', ...FR],
-    draw(S, t) { card(S, t, (X, q) => S.spr('may1', X, 744 + hop(q, .56, 22), { K: S.narrow ? .85 : 1.3, flip: 1, r: wave(q, 1.12) * .06 }), (X, q) => S.spr('esther', X - 20, 748, { K: S.narrow ? .5 : .84, flip: 1, r: wave(q, 1.8) * .02 }), [{ t: 'MIRTH', h: 100, c: D2 }, { t: 'AND MISHAP', h: 60, c: D1 }]); },
+    draw(S, t) { card(S, t, (X, q) => S.spr('may1', X, 744 + hop(q, .56, 22), { K: S.narrow ? .85 : 1.3, flip: 1, r: wave(q, 1.12) * .06 }), (X, q) => S.spr('esther', X - 20, 748, { K: S.narrow ? .47 : .79, flip: 1, r: wave(q, 1.8) * .02 }), [{ t: 'MIRTH', h: 100, c: D2 }, { t: 'AND MISHAP', h: 60, c: D1 }]); },
   },
   {
     id: 'may', year: '1500s', nav: 'May Games', dur: 10, ground: '#c4963d', span: 1380, pan: [-260, 260], use: ['may_pole', ...Array.from({ length: 11 }, (_, i) => `may${i + 1}`)],
@@ -149,7 +149,7 @@ export const SCENES = [
       pl('RICHMOND', 51.457, -.308, 0, -84, -14); pl('WIMBLEDON', 51.422, -.207, 1, 74, -22); pl('EPSOM', 51.334, -.268, 2, 60, -40); pl('ESHER', 51.369, -.365, 3, -60, -6); pl('WESTMINSTER', 51.499, -.125, 4, 60, -20); S.patch(kx + 8, ky - 44, 'KINGSTON', { h: 24, pin: 1, p: back(seg(t, 1.1, 1.6)) });
       if (t > 5.4) { const [X, Y] = ring[Math.min(80, Math.floor(p * 80))]; S.patch(lerp(X, kx + 250, seg(p, .97, 1)), lerp(Y, ky + 96, seg(p, .97, 1)), '7 MILES', { h: 20, bg: '#c9ae7c', c: '#7c1f18' }); }
       S.ground(790, '#7a5a35', '#b48c55', { r: 28 });
-      S.at('cows', 700, 640, 0, 894, .74, () => {
+      S.at('cows', 700, 640, 0, 868, .74, () => {
         const y = i => up(t, .3 + i * .16) + hop(t, 1.3, 5, i * .3), n = (i, a = .05, T = 2.3) => wave(t, T, i * .27) * a;
         S.part('drover1', { dy: up(t, .2) + hop(t, 1.1, 9), pv: [500, 240], r: n(1, .03) }); S.part('drover2', { dy: up(t, .4) + hop(t, 1.1, 9, .5), pv: [785, 215], r: n(2, .04) });
         S.part('cowG', { dy: y(5), pv: [1200, 300], r: n(4, .015) }); S.part('cowB', { dy: y(1) }); S.part('cowF', { dy: y(4), pv: [1230, 600], r: n(3, .015) }); S.part('cowE', { dy: y(3) }); S.part('cowE_h', { dy: y(3), pv: [1100, 262], r: n(3, .08) });
@@ -194,8 +194,8 @@ export const SCENES = [
       S.at('pill', 515, 598, 0, 872, 1.13, () => { S.part('pillory', { pv: [515, 595], r: wave(t, .4) * .006 * Math.abs(duck) }); S.part('pill_head', { dx: duck * 16, dy: Math.abs(duck) * 10, pv: [525, 105], r: duck * .5 + wave(t, 1.7) * .09 }); });
       for (const [d, x0, T] of thr) { const u = (loop - T) / .55; if (u > 0 && u < 1) { const X = lerp(x0, d * 26, u), Y = lerp(620, 366, u) - Math.sin(u * 3.14) * 170; S.laid(Array.from({ length: 11 }, (_, k) => [X + Math.cos(k / 10 * 6.283) * 17, Y + Math.sin(k / 10 * 6.283) * 16]), T % 2 > 1 ? '#8a9a4a' : '#c5432c', { a: u * 500, edge: '#33201a', ew: 4 }); } const v = (loop - T - .55) / .7; if (v > 0 && v < 1) S.burst(d * 26 + d * 30, 372, 12, 74, 9, v, { c: '#d9593a', w: 7 }); }
       const cl = (i, T = 1.2) => hop(t, T, 12 * (Math.abs(duck) > .2 ? 1.8 : .6), i);
-      S.at('pill', 220, 590, -430, 884, 1.06, () => { S.part('pill_family', { dx: 26, dy: up(t, .8) - 30 + cl(.5), pv: [390, 500], r: .02 }); S.part('pill_couple', { dy: up(t, .3) + cl(0), pv: [220, 600], r: wave(t, 2.4) * .014 }); });
-      S.at('pill', 740, 580, 420, 884, 1.06, () => { S.part('pill_lady', { dy: up(t, .9) + cl(.2), pv: [815, 575], r: wave(t, 2) * .02 }); S.part('pill_gent', { dy: up(t, .6) + cl(.7), pv: [690, 585], r: wave(t, .96) * .018 }); });
+      S.at('pill', 220, 757, -400, 884, .93, () => { S.part('pill_family', { dx: -385, dy: up(t, .8) + 104 + cl(.5), pv: [390, 500], r: .02 }); S.part('pill_couple', { dy: up(t, .3) + cl(0), pv: [220, 750], r: wave(t, 2.4) * .014 }); });
+      S.at('pill', 740, 736, 420, 884, .93, () => { S.part('pill_lady', { dy: up(t, .9) + cl(.2), pv: [815, 730], r: wave(t, 2) * .02 }); S.part('pill_gent', { dy: up(t, .6) + cl(.7), pv: [690, 728], r: wave(t, .96) * .018 }); });
     },
   },
   {
@@ -204,7 +204,7 @@ export const SCENES = [
     draw(S, t) {
       const x = S.x, crash = 2.7; S.stars(t, 16, 260, '#8b8a70'); for (const [X, h, r] of [[-560, 90, -.1], [-450, 70, .06], [470, 84, .08], [590, 74, -.05], [700, 96, .1]]) { x.save(); x.translate(X, 838); x.rotate(r); S.laid([[-30, 0], [-30, -h * .8], [-16, -h], [16, -h], [30, -h * .8], [30, 0]], '#8f8b77', { a: 80, edge: '#5e5b4a', ew: 4 }); x.restore(); } S.ground(822, '#2f2e22', '#6f6d52');
       const m = 700, H = 440, ox = -m / 2, oy = 838 - H, cols = 5, rows = 4, f = t - crash;
-      const e = up(t, 4.3, 900, .9); if (t > 4.2) S.spr('esther', 0, 868 + e + hop(t, 2.8, 4), { K: 1.02, r: wave(t, 3) * .01 });
+      const e = up(t, 4.3, 900, .9); if (t > 4.2) S.spr('esther', 0, 878 + e + hop(t, 2.8, 4), { K: .97, r: wave(t, 3) * .01 });
       for (let i = 0; i < cols * rows; i++) {
         const c = i % cols, r = Math.floor(i / cols), j = (a, b) => (rnd(a * 13 + b * 7) - .5) * 60, P = (a, b) => [ox + a * m / cols + (a % cols ? j(a, b) : 0), oy + b * H / rows + (b % rows ? j(b, a + 3) : 0)], q = [P(c, r), P(c + 1, r), P(c + 1, r + 1), P(c, r + 1)];
         const d = Math.max(0, f - rnd(i) * .35 - (rows - r) * .05), cx = ox + (c + .5) * m / cols, cy = oy + (r + .5) * H / rows, land = 878 - (rnd(i + 4) * 62) * (1 - Math.abs(c - 2) * .3), fall = Math.min(d * d * 1500, land - cy), done = fall >= land - cy, tx = (rnd(i + 8) - .5) * 160 + (c - 2) * 44, k = Math.min(1, d / .6), s = f > 0 ? lerp(1, .7, k) : 1; const shake = t < crash ? wave(t, .16, i * .1) * 5 * seg(t, 1.1, crash) : 0;
@@ -216,7 +216,7 @@ export const SCENES = [
   },
   {
     id: 'part-three', year: '', nav: 'Coaches and crowds', dur: 5, card: 1, ground: C.linen, use: ['waiting', 'tophats', 'dogB', ...FR],
-    draw(S, t) { card(S, t, (X, q) => S.spr('waiting', X, 748 + hop(q, 1.3, 7), { K: S.narrow ? .9 : 1.35, r: wave(q, 2.6) * .015 }), (X, q) => S.spr('tophats', X, 748 + hop(q, 1.1, 9), { K: S.narrow ? .8 : 1.3, flip: 1 }), [{ t: 'COACHES', h: 100, c: D2 }, { t: 'AND CROWDS', h: 60, c: D1 }]); },
+    draw(S, t) { card(S, t, (X, q) => S.spr('waiting', X, 748 + hop(q, 1.3, 7), { K: S.narrow ? .9 : 1.35, r: wave(q, 2.6) * .015 }), (X, q) => S.spr('tophats', X, 748 + hop(q, 1.1, 9), { K: S.narrow ? .66 : 1.08, flip: 1 }), [{ t: 'COACHES', h: 100, c: D2 }, { t: 'AND CROWDS', h: 60, c: D1 }]); },
   },
   {
     id: 'picton', year: '1761', nav: 'Cesar Picton', dur: 12, ground: '#34566c', span: 1260, pan: [-330, 330], use: ['picton'],
@@ -240,7 +240,7 @@ export const SCENES = [
       for (const [X, Y, k] of [[-650, 462, 1.25], [690, 494, 1.1]]) { S.stem([[X - 26 * k, Y + 60 * k], [X, Y - 10 * k], [X + 26 * k, Y + 60 * k]], { c: '#7a5230', w: 7 * k }); for (let j = 0; j < 3; j++) { const h = (120 - j * 32) * k * (1 + .16 * wave(t, .32 + j * .1, X)), w = (44 - j * 12) * k, s = wave(t, .48, j * .3 + X) * 12 * k; S.laid([[X - w, Y], [X - w * .7, Y - h * .45], [X - w * .2 + s * .5, Y - h * .55], [X + s, Y - h], [X + w * .4, Y - h * .5], [X + w, Y - h * .3], [X + w * .8, Y]], ['#b5432a', '#d98b35', '#f0cf6a'][j], { a: 80, gap: 6 }); } for (let i = 0; i < 6; i++) { const q = (t * .6 + i / 6) % 1; S.run([[X + wave(q, .7, i * .3) * 24 * k, Y - 110 * k - q * 150 * k], [X + 5, Y - 122 * k - q * 150 * k]], { c: '#f0b04a', w: 4 * (1 - q) + 1, d: 8, g: 4 }); } }
       S.ground(730, '#1d2b37', '#3f5361');
       const row = (y, K, n, sp, off, tint, d) => { for (let i = 0; i < n; i++) { const X = (i - (n - 1) / 2) * sp + off, s = (i + Math.floor(t / .48)) % 2; S.spr(i % 2 ? 'redcoat2' : 'redcoat1', X, y + up(t, d + i * .08) - (s ? 14 : 0), { K, r: (s ? 1 : -1) * .012, tint }); } };
-      row(830, .84, 6, 172, 0, ['#18232f', .4], .7); row(900, 1.14, 5, 206, 0, null, .2); S.scallop(S.L - 100, S.R + 100, 872, 24, { fill: '#35452f', c: '#7f8f5c', up: .8 });
+      row(806, .64, 9, 128, 0, ['#18232f', .4], .7); S.scallop(S.L - 100, S.R + 100, 846, 24, { fill: '#35452f', c: '#7f8f5c', up: .8 }); row(886, .84, 7, 168, 0, null, .2);
     },
   },
   {
@@ -260,9 +260,9 @@ export const SCENES = [
     draw(S, t) {
       S.stars(t, 20, 300); S.tree(-690, 806, 430, { lean: wave(t, 5) * .008 }); S.tree(-330, 800, 330, { seed: 3 }); S.tree(470, 806, 440, { seed: 5, lean: wave(t, 5, .4) * .008 }); S.tree(720, 806, 340, { seed: 9 });
       S.spr('hall1840', 70, 806 + up(t, .1, 900, .9), { K: 1.02 }); S.run([[S.L - 60, 806], [S.R + 60, 806]], { c: '#a5593c', w: 5 }); S.x.fillStyle = '#1c2a34'; S.x.fillRect(S.L - 60, 809, S.R - S.L + 120, 1600); S.spr('memorial', -500, 846 + up(t, .5), { K: .92 });
-      const h = (i, T = 1.4) => hop(t, T, 7, i * .3); S.spr('clothlady', 560, 846 + up(t, .8) + h(0), { K: .74 }); S.spr('waistcoat', 410, 838 + up(t, .9) + h(1), { K: .74 }); S.spr('basketman', 672, 842 + up(t, 1) + h(2), { K: .8 });
+      const h = (i, T = 1.4) => hop(t, T, 7, i * .3); S.spr('clothlady', 560, 846 + up(t, .8) + h(0), { K: .74 }); S.spr('waistcoat', 410, 838 + up(t, .9) + h(1), { K: .74 }); S.spr('basketman', 690, 842 + up(t, 1) + h(2), { K: .67 });
       const T = 8.5, u = ((t - .8) % T) / T; if (t > .8) omnibus(S, lerp(S.L - 520, S.R + 520, u), 892, .72, t);
-      S.spr('tophats', -170, 905 + up(t, 1.2) + h(3, 1.1), { K: .95 }); S.spr('buscrowd', 270, 908 + up(t, 1.4) + h(4, 1.7), { K: .72 });
+      S.spr('tophats', -170, 896 + up(t, 1.2) + h(3, 1.1), { K: .68 }); S.spr('buscrowd', 270, 898 + up(t, 1.4) + h(4, 1.7), { K: .86 });
     },
   },
   {
@@ -272,7 +272,7 @@ export const SCENES = [
       const T = 11, u = t % T, ban = 6, live = u < ban ? 1 : 0, E = live, w = (p, a, k = 0) => E * wave(t, p, k) * a; S.ground(752, '#6b683a', '#a7a36c'); S.ground(828, '#5e5b32', '#97935e', { r: 24 });
       S.at('scrum', 750, 985, 0, 880, .8, () => {
         S.part('sc_back', { dy: w(.56, 10), dx: w(.8, 8) }); S.part('sc_stand', { dy: w(.64, 9, .3), pv: [240, 500], r: w(.96, .05) }); S.part('sc_armup', { dy: E * hop(t, .8, 34), pv: [500, 390], r: w(.8, .1) }); S.part('sc_right', { dx: w(.72, 13), pv: [1360, 980], r: w(.72, .025) });
-        S.part('sc_core', { pv: [680, 940], sy: 1 + w(.36, .012), r: w(.72, .012, .3) }); S.part('sc_push', { dx: w(.72, 14, .4), pv: [70, 790], r: w(.72, .03, .4) }); S.part('sc_kneel', { dy: w(.48, 5), pv: [1030, 960], r: w(.96, .03) }); S.part('sc_lie', { dy: w(.6, 4), pv: [250, 840], r: w(1.1, .03) });
+        S.part('sc_lie', { dy: w(.6, 4), pv: [250, 840], r: w(1.1, .03) }); S.part('sc_core', { pv: [680, 940], sy: 1 + w(.36, .012), r: w(.72, .012, .3) }); S.part('sc_push', { dx: w(.72, 14, .4), pv: [70, 790], r: w(.72, .03, .4) }); S.part('sc_kneel', { dy: w(.48, 5), pv: [1030, 960], r: w(.96, .03) });
       });
       const b = live ? (u % 1.44) / 1.44 : 1, bx = live ? lerp(-150, 160, Math.floor(u / 1.44) % 2 ? 1 - b : b) : lerp(160, 900, seg(u, ban, ban + 2.4)), by = live ? 330 - Math.sin(b * 3.1416) * 150 : 330 + 480 * inout(seg(u, ban, ban + .9)) - Math.abs(Math.sin((u - ban) * 4)) * 60 * (1 - seg(u, ban, ban + 2)); if (u < ban + 3) S.spr('football', bx, by, { K: .82, ay: .5, r: t * 5 });
       if (live && t > .8) for (let i = 0; i < 6; i++) { const q = (t / 1.3 + i / 6) % 1; S.puff((i - 2.5) * 210, 890 - q * 50, 84 * Math.sin(q * 3.14), { fill: '#a8996c', c: '#d8cba0', seed: i }); }
@@ -287,13 +287,13 @@ export const SCENES = [
       S.ground(716, '#b7a986', '#8f7d57'); S.at('boer', 1190, 330, 400, 520, .82, () => S.part('balcony', { dy: hop(t, .9, 7) })); S.laid([[90, 470], [700, 470], [690, 492], [100, 492]], '#7a5230', { a: 0, edge: '#4a321b', ew: 4 }); for (const X of [130, 660]) S.laid([[X - 11, 492], [X + 11, 492], [X + 11, 800], [X - 11, 800]], '#7a5230', { a: 90 });
       const cheer = (i, T = .8) => hop(t, T, 14, i * .37); S.at('boer', 1280, 800, 460, 812, .9, () => S.part('crowdR', { dy: up(t, .6) + cheer(1, .96) }));
       const n = 7, sp = 150, v = t * 84, span = n * sp + 500; for (let i = n - 1; i >= 0; i--) { const X = ((i * sp + v) % span) - span / 2; marcher(S, X, 862, .92, t, i * .02); }
-      S.at('boer', 440, 940, -480, 930, .92, () => { S.part('hatarm', { dy: up(t, .2) + cheer(.4), pv: [215, 335], r: wave(t, .72) * .2 - .04 }); S.part('hatman', { dy: up(t, .2) + cheer(.4) }); S.part('crowdL', { dy: up(t, .35) + cheer(2, .88) }); });
-      S.at('boer', 440, 940, 700, 948, .92, () => S.part('crowdL', { dy: up(t, .55) + cheer(3, .92) }), { flip: 1 });
+      S.at('boer', 440, 1010, -480, 896, .82, () => { S.part('hatarm', { dy: up(t, .2) + cheer(.4), pv: [215, 335], r: wave(t, .72) * .2 - .04 }); S.part('hatman', { dy: up(t, .2) + cheer(.4) }); S.part('crowdL', { dy: up(t, .35) + cheer(2, .88) }); });
+      S.at('boer', 440, 1010, 660, 896, .82, () => S.part('crowdL', { dy: up(t, .55) + cheer(3, .92) }), { flip: 1 });
     },
   },
   {
     id: 'part-four', year: '', nav: 'Market town, modern town', dur: 5, card: 1, ground: C.linen, use: ['farmer', 'm3', ...FR],
-    draw(S, t) { card(S, t, (X, q) => S.spr('farmer', X - 10, 752 + hop(q, 1.2, 6), { K: S.narrow ? .8 : 1.15, r: wave(q, 1.6) * .03 }), (X, q) => S.spr('m3', X, 748 + hop(q, 1.1, 7), { K: S.narrow ? .66 : .96, flip: 0 }), [{ t: 'OLD MARKET', h: 84, c: D2 }, { t: 'MODERN TOWN', h: 60, c: D1 }]); },
+    draw(S, t) { card(S, t, (X, q) => S.spr('farmer', X + (S.narrow ? 6 : 44), 752 + hop(q, 1.2, 6), { K: S.narrow ? .54 : .96, r: wave(q, 1.6) * .03 }), (X, q) => S.spr('m3', X, 748 + hop(q, 1.1, 7), { K: S.narrow ? .62 : .92, flip: 0 }), [{ t: 'OLD MARKET', h: 84, c: D2 }, { t: 'MODERN TOWN', h: 60, c: D1 }]); },
   },
   {
     id: 'fashions', year: '1900s', years: [[.5, '1910'], [2.6, '1915'], [4.2, '1926'], [5.6, '1940'], [7.6, '1966']], nav: 'A century of fashion', dur: 12, ground: '#1a2430', span: 1240, pan: [-280, 300], use: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f7_arm', 'f8', 'f9', 'f10', 'fkids'],
@@ -312,7 +312,7 @@ export const SCENES = [
     draw(S, t) {
       S.sun(330, 262, 42, t); S.spr('sheephouses', -400, 706, { K: .98 }); S.spr('sheephouses', 610, 690, { K: .72, flip: 1, tint: ['#93a06a', .3] }); S.ground(672, '#84915a', '#bcc692'); S.at('sheep', 800, 740, 0, 716, .88, () => { S.part('menL', { dy: hop(t, 1.7, 4) }); S.part('menR', { dy: hop(t, 1.5, 4, .4) }); S.part('flock', { dy: hop(t, .9, 5) }); S.part('whistler', { dy: hop(t, 1.1, 6) }); S.part('farmer', { pv: [870, 740], r: wave(t, 1.6) * .045, dy: hop(t, .8, 7) }); }); S.ground(738, '#768350', '#aeb984', { r: 28 });
       S.patch(560, 560 + up(t, 2.2), 'FAIRFIELD', { h: 28, r: .03 }); S.stem([[560, 590 + up(t, 2.2)], [560, 760 + up(t, 2.2)]], { c: '#7a5230', w: 10 }); S.run([[520, 616 + up(t, 2.2)], [606, 616 + up(t, 2.2)], [588, 604 + up(t, 2.2)], [606, 616 + up(t, 2.2)], [588, 628 + up(t, 2.2)]], { c: '#7c2f22', w: 5, d: 11, g: 4 });
-      const A = [['sh6', 0], ['sh1', 1], ['sh7', 0], ['sh2', 1], ['sh6', 0], ['sh3', 1], ['sh1', 1], ['sh7', 0], ['sh6', 0], ['sh2', 1], ['sh1', 1]]; for (const lane of [0, 1]) A.forEach(([n, f], i) => { const sp = 178, W = A.length * sp, X = (((i * sp + rnd(i + lane * 20) * 60 + lane * 90 + t * (96 + lane * 26)) % W) + W) % W - W / 2; S.spr(n, X, 806 + lane * 78 + rnd(i + lane) * 14 + hop(t, .48, 20, rnd(i * 3 + lane)), { K: .74 + lane * .2, flip: f, r: wave(t, .48, rnd(i * 3 + lane)) * .06 }); });
+      const A = [['sh6', 0], ['sh1', 1], ['sh7', 0], ['sh2', 1], ['sh6', 0], ['sh3', 1], ['sh1', 1], ['sh7', 0], ['sh6', 0], ['sh2', 1], ['sh1', 1]]; for (const lane of [0, 1]) A.forEach(([n, f], i) => { const sp = 204, W = A.length * sp, X = (((i * sp + rnd(i + lane * 20) * 60 + lane * 90 + t * (96 + lane * 26)) % W) + W) % W - W / 2; S.spr(n, X, 806 + lane * 78 + rnd(i + lane) * 14 + hop(t, .48, 20, rnd(i * 3 + lane)), { K: .74 + lane * .2, flip: f, r: wave(t, .48, rnd(i * 3 + lane)) * .06 }); });
     },
   },
   {
@@ -331,7 +331,7 @@ export const SCENES = [
     draw(S, t) {
       S.spr('saints', -575, 640, { K: .92, tint: ['#b9b58c', .22] }); S.ground(628, '#a8a479', '#dcd8b4'); S.spr('cafe', 380, 772, { K: .72 }); S.ground(752, '#98946a', '#cfcaa2', { r: 28 });
       const step = (i, T = .8) => hop(t, T, 10, i * .37), walk = (n, i, K, y, v, flip) => { const W = 2100, X = ((i * 390 + t * v) % W + W) % W - W / 2; S.spr(n, X, y + step(i), { K, flip, r: wave(t, 1.6, i * .3) * .022 }); };
-      walk('m4', 0, .74, 838, 58, 1); walk('m6', 2, .72, 836, -44, 0); walk('m7', 3.6, .74, 838, -58, 0); walk('m1', 5, .78, 842, 46, 0);
+      walk('m4', 0, .74, 838, 58, 1); walk('m6', 2, .69, 836, -44, 0); walk('m7', 3.6, .74, 838, -58, 0); walk('m1', 5, .78, 842, 46, 0);
       S.spr('stall', -470, 890 + up(t, .2), { K: 1, r: 0 }); S.spr('m2', -210, 886 + up(t, .5) + hop(t, 2.2, 5), { K: .9, flip: 0 }); walk('m5', 1.3, .86, 890, 64, 0); walk('m8', 3, .84, 892, -52, 0); walk('m3', 4.4, .86, 890, 50, 0);
     },
   },

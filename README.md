@@ -38,4 +38,4 @@ Visitors who ask their system for reduced motion get still scenes. Anyone can pr
 
 ## Credits
 
-The artwork comes from photographs of the *Ancient Market Place* panel, installed in Kingston in 2002. The panel credits John Richards as artist and Burnham Signs for production. The illustrations belong to their owners; nothing here grants a licence to reuse them.
+The artwork comes from photographs of the *Ancient Market Place* panel, installed in Kingston in 2002. The panel credits John Richards as artist and Burnham Signs for production. Where the panel hides part of a figure, the missing part (legs, hems, hooves, hindquarters) was rebuilt from similar figures nearby, so it is a guess and not the artist's drawing. The illustrations belong to their owners; nothing here grants a licence to reuse them.
